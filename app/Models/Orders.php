@@ -23,7 +23,12 @@ class Orders extends Model
         'know_from',
         'remarks',
         'order_status',
-        'order_total'
+        'order_total',
+        'no_telp',
+        'province_id',
+        'city_id',
+        'order_time',
+        'total_payment'
     ];
 
     protected bool $allowEmptyInserts = false;

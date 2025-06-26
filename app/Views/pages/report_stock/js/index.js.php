@@ -3,50 +3,43 @@
 
     $(document).ready(function() {
         table = $('#reportStockTable').DataTable({
-            "processing": true,
-            "serverSide": true,
-            "ajax": {
-                "url": "<?= base_url('/report/stock/read') ?>",
-                "type": "GET",
-                "data": function(d) {
-                    d.unit = $('#filterUnit').val(); // kirim filter unit ke server
+            processing: true,
+            serverSide: true,
+            paging: false,
+            ajax: {
+                url: "<?= base_url('/report/stock/read') ?>",
+                type: "GET",
+                data: function(d) {
+                    d.unit = $('#filterUnit').val();
+                    d.wilayah = $('#filterWilayah').val();
+                    d.kota = $('#kota').val();
+                    d.startDate = $('#startDate').val();   // ⬅️ tambah startDate
+                    d.endDate = $('#endDate').val();       // ⬅️ tambah endDate
                 },
-                "dataSrc": function(json) {
+                dataSrc: function(json) {
                     return json.data || [];
                 }
             },
-            "columns": [
+            columns: [
                 {
-                    "data": null,
-                    "render": function(data, type, row, meta) {
+                    data: null,
+                    render: function(data, type, row, meta) {
                         return meta.row + 1;
                     }
                 },
-                // inject wilayah Name
-                {
-                    "data": "unit_name",
-                    "render": function(data, type, row) {
-                        return 'Jakarta'; // tampilkan nama unit atau 'N/A' jika tidak ada
-                    }
-                },
-                { "data": "item_code" },
-                { "data": "item_name" },
+                { data: "city_name" },
+                { data: "item_code" },
+                { data: "item_name" },
                 { 
-                    "data": null,
-                    "render": function(data, type, row) {
+                    data: null,
+                    render: function(data, type, row) {
                         return row.unit_name + ' (' + row.unit_code + ')';
                     }
                 },
-                // inject total stock random number
-                {
-                    "data": null,
-                    "render": function(data, type, row) {
-                        return Math.floor(Math.random() * 100) + 1; // tampilkan total stock atau 0 jika tidak ada
-                    }
-                },
+                { data: "total_item_used" }
             ],
-            "dom": 'Bfrtip',
-            "buttons": [
+            dom: 'Bfrtip',
+            buttons: [
                 {
                     extend: 'csvHtml5',
                     title: 'Stock_Report',
@@ -54,23 +47,18 @@
                     className: 'btn btn-success mb-2'
                 }
             ],
-            "footerCallback": function(row, data, start, end, display) {
+            footerCallback: function(row, data, start, end, display) {
                 let api = this.api();
-
-                // Total dari semua row yang terlihat
                 let totalQty = 0;
                 data.forEach(function(rowData) {
-                    let qty = Math.floor(Math.random() * 100) + 1; // HARUSNYA rowData.total
-                    totalQty += qty;
+                    totalQty += parseFloat(rowData.total_item_used) || 0;
                 });
-
-                // Update footer
                 $(api.column(5).footer()).html(totalQty);
             }
         });
 
         // Trigger filter
-        $('#filterUnit').on('change', function() {
+        $('#filterUnit, #filterWilayah, #startDate, #kota, #endDate').on('change', function() {
             table.ajax.reload();
         });
     });

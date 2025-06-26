@@ -41,11 +41,9 @@ class CreateMenuItems extends Migration
 
     public function down()
     {
+        
         $this->forge->dropForeignKey('menu_items', 'menu_id');
         $this->forge->dropForeignKey('menu_items', 'item_id');
         $this->forge->dropTable('unit');
-        $this->forge->dropTable('menu_items');
-        $this->forge->dropTable('menu_master');
-        $this->forge->dropTable('item');
     }
 }

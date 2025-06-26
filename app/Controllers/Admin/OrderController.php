@@ -5,6 +5,8 @@ namespace App\Controllers\Admin;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\Orders;
+use App\Models\OrderDetails;
+use App\Models\Customers;
 
 class OrderController extends BaseController
 {
@@ -136,6 +138,13 @@ class OrderController extends BaseController
                     'required' => 'Order Total is required',
                     'numeric' => 'Order Total must be a number'
                 ]
+                ],
+            'total_payment' => [
+                'rules' => 'required|numeric',
+                'errors' => [
+                    'required' => 'Order Total is required',
+                    'numeric' => 'Order Total must be a number'
+                ]
             ]
         ])) {
             return $this->response->setJSON([
@@ -149,7 +158,8 @@ class OrderController extends BaseController
             'customer_name' => $this->request->getPost('customer_name'),
             'order_total' => $this->request->getPost('order_total'),
             'order_status' => $this->request->getPost('order_status'),
-            'order_date' => $this->request->getPost('order_date')
+            'order_date' => $this->request->getPost('order_date'),
+            'total_payment' => $this->request->getPost('total_payment')
         ]);
 
         return $this->response->setJSON([
@@ -207,9 +217,35 @@ class OrderController extends BaseController
     }
 
     public function printOrder($id) {
+
+        $order = $this->orderModel->find($id);
+        if (!$order) {
+            return $this->response->setJSON([
+                'success' => false,
+                'message' => 'Order not found'
+            ]);
+        }
+        $orderDetailsModel = new OrderDetails();
+        $orderDetails = $orderDetailsModel->where('order_id', $id)
+        ->join('menu_packages', 'menu_packages.package_id = order_details.package_id')
+        ->join('menu_master', 'menu_master.menu_id = order_details.item_id')
+        ->select('order_details.*, menu_packages.*, menu_packages.price AS package_price, menu_master.*')
+        ->findAll();
+        
+        // data
+        $data = [
+            'order' => $order,
+            'orderDetails' => $orderDetails
+        ];
+
+        // dd($data);
+
+        // echo json_encode($data); exit;
+
+        // dd($data);
          $header['title'] = 'Invoice';
         echo view('partials/header', $header);
-        echo view('pages/order/invoice');
+        echo view('pages/order/invoice', $data);
     }
     
 }

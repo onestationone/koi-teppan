@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -184,6 +185,76 @@
             gap: 1rem;
             min-width: 200px;
         }
+
+        .custom-select-dish:hover,
+        .custom-select-dish:focus {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: #A90F0F !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-dish:valid {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: #A90F0F !important;
+        }
+
+        .custom-select-dessert:hover,
+        .custom-select-dessert:focus {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: #A90F0F !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-dessert:valid {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: #A90F0F !important;
+        }
+
+        .custom-select-base:hover,
+        .custom-select-base:focus {
+            background-color: #1A1A1A !important;
+            color: white !important;
+            border-color: #1A1A1A !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-base:valid {
+            background-color: #1A1A1A !important;
+            color: white !important;
+            border-color: #1A1A1A !important;
+        }
+
+        .custom-select-soup:hover,
+        .custom-select-soup:focus {
+            background-color: #1A1A1A !important;
+            color: white !important;
+            border-color: #1A1A1A !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-soup:valid {
+            background-color: #1A1A1A !important;
+            color: white !important;
+            border-color: #1A1A1A !important;
+        }
+
+        .custom-select-sayuran:hover,
+        .custom-select-sayuran:focus {
+            background-color: #3E8600 !important;
+            color: white !important;
+            border-color: #3E8600 !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-sayuran:valid {
+            background-color: #3E8600 !important;
+            color: white !important;
+            border-color: #3E8600 !important;
+        }
     </style>
 
 </head>
@@ -253,32 +324,79 @@
                 <h4 class="m-0 flex-grow-1 text-center font-weight-bold">KOI Teppanyaki Home Service</h4>
             </div>
 
-            <?php foreach ($packages as $item) : ?>
-                <div class="container border rounded-bottom-10 py-3 px-4 mb-4">
+            <?php foreach ($cart as $item) :
+                $modalId = 'modal_' . $item['package_id'];
+            ?>
+                <div class="container border rounded-bottom-10 py-3 px-4 mb-4 cart-card" data-packageid="<?= $item['package_id'] ?>">
                     <div class="row">
                         <div class="col" style="max-width: 150px;">
-                            <img class="img-fluid" src="<?php echo $item['image'] ?>" alt="">
+                            <!-- Optional: Ganti sesuai strukturmu, kalau gak ada image bisa fallback -->
+                            <img class="img-fluid" src="<?php echo $item['menu_image'] ?? 'default.jpg' ?>" alt="">
                         </div>
                         <div class="col-8">
-                            <h3><?php echo $item['title'] ?></h3>
-                            <p class="">| <span class="clr-primary "><?php echo $item['price'] ?></span></p>
-                            <div>
-                                <p class="text-gray"><?php echo $item['items'] ?></p>
-                            </div>
+                            <h3><?php echo $item['menu_name'] ?></h3>
+                            <p class=""> | <span class="clr-primary "><?php echo number_format($item['price'], 0, ',', '.') ?></span></p>
+                            <p>
+                                <?php
+                                if (!empty($item['details'])) {
+                                    $names = array_map(fn($d) => $d['item_detail']['menu_name'] ?? '', $item['details']);
+                                    echo implode(', ', array_filter($names));
+                                }
+                                ?>
+                            </p>
                         </div>
                     </div>
-                    <!-- create border bottom -->
+
                     <div class="border-bottom my-3"></div>
+
                     <div class="row justify-content-between">
-                        <button class="col col-md-2 btn btn-custom-primary font-weight-bold rounded px-4 mx-2">Custom Menu</button>
-                        <div class="col col-md-2 mx-2 d-flex justify-content-between align-items-center border rounded p-2" style="background-color: #f1f1f1;">
-                            <button type="button" class="btn btn-sm btn-outline-primary rounded-circle" id="decreaseQty"><i class="fa fa-minus"></i></button>
-                            <span id="orderQty" class="mx-4"><?php echo $item['qty'] ?></span>
-                            <button type="button" class="btn btn-sm btn-outline-primary rounded-circle" id="increaseQty"><i class="fa fa-plus"></i></button>
+                        <button class="col col-md-2 btn custom_menu btn-custom-primary font-weight-bold rounded px-4 mx-2"
+                            data-toggle="modal"
+                            data-target="#<?php echo $modalId; ?>" id="<?php echo $item['package_id'] ?>">Custom Menu</button>
+                        <div class="row justify-content-between align-items-center">
+                            <div class=" mx-2 d-flex justify-content-between align-items-center border rounded p-2" style="background-color: #f1f1f1;">
+                                <button data-packageid="<?= $item['package_id'] ?>" type="button" class="btn btn-sm btn-outline-primary rounded-circle btn-decrease"><i class="fa fa-minus"></i></button>
+                               <span class="orderQty mx-4" data-packageid="<?= $item['package_id'] ?>"><?= $item['qty'] ?></span>
+                                <button data-packageid="<?= $item['package_id'] ?>" type="button" class="btn btn-sm btn-outline-primary rounded-circle btn-increase"><i class="fa fa-plus"></i></button>
+                            </div>
+                            <button class="btn btn-remove-package" data-packageid="<?= $item['package_id'] ?>">
+                                <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20.25 5H16.5V4.25C16.5 3.65326 16.2629 3.08097 15.841 2.65901C15.419 2.23705 14.8467 2 14.25 2H9.75C9.15326 2 8.58097 2.23705 8.15901 2.65901C7.73705 3.08097 7.5 3.65326 7.5 4.25V5H3.75C3.55109 5 3.36032 5.07902 3.21967 5.21967C3.07902 5.36032 3 5.55109 3 5.75C3 5.94891 3.07902 6.13968 3.21967 6.28033C3.36032 6.42098 3.55109 6.5 3.75 6.5H4.5V20C4.5 20.3978 4.65804 20.7794 4.93934 21.0607C5.22064 21.342 5.60218 21.5 6 21.5H18C18.3978 21.5 18.7794 21.342 19.0607 21.0607C19.342 20.7794 19.5 20.3978 19.5 20V6.5H20.25C20.4489 6.5 20.6397 6.42098 20.7803 6.28033C20.921 6.13968 21 5.94891 21 5.75C21 5.55109 20.921 5.36032 20.7803 5.21967C20.6397 5.07902 20.4489 5 20.25 5ZM9 4.25C9 4.05109 9.07902 3.86032 9.21967 3.71967C9.36032 3.57902 9.55109 3.5 9.75 3.5H14.25C14.4489 3.5 14.6397 3.57902 14.7803 3.71967C14.921 3.86032 15 4.05109 15 4.25V5H9V4.25ZM18 20H6V6.5H18V20ZM10.5 10.25V16.25C10.5 16.4489 10.421 16.6397 10.2803 16.7803C10.1397 16.921 9.94891 17 9.75 17C9.55109 17 9.36032 16.921 9.21967 16.7803C9.07902 16.6397 9 16.4489 9 16.25V10.25C9 10.0511 9.07902 9.86032 9.21967 9.71967C9.36032 9.57902 9.55109 9.5 9.75 9.5C9.94891 9.5 10.1397 9.57902 10.2803 9.71967C10.421 9.86032 10.5 10.0511 10.5 10.25ZM15 10.25V16.25C15 16.4489 14.921 16.6397 14.7803 16.7803C14.6397 16.921 14.4489 17 14.25 17C14.0511 17 13.8603 16.921 13.7197 16.7803C13.579 16.6397 13.5 16.4489 13.5 16.25V10.25C13.5 10.0511 13.579 9.86032 13.7197 9.71967C13.8603 9.57902 14.0511 9.5 14.25 9.5C14.4489 9.5 14.6397 9.57902 14.7803 9.71967C14.921 9.86032 15 10.0511 15 10.25Z" fill="#EC2428" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal fade" id="<?php echo $modalId; ?>" tabindex="-1" role="dialog" aria-labelledby="<?php echo $modalId; ?>Label" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="<?php echo $modalId; ?>Label"><?php echo $item['menu_name']; ?></h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="order-form-<?php echo $item['package_id']; ?>">
+                                    <!-- Tampilkan detail item -->
+                                    <?php if (!empty($item['details'])): ?>
+                                        <?php foreach ($item['details'] as $detail): ?>
+                                            <div class="mb-2">
+                                                <strong><?= ucfirst($detail['item_type']) ?>:</strong>
+                                                <?= $detail['item_detail']['menu_name'] ?? 'Item tidak ditemukan' ?>
+                                                <small>(Rp <?= number_format($detail['item_detail']['price'], 0, ',', '.') ?>)</small>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
             <?php endforeach; ?>
+
 
 
 
@@ -299,54 +417,73 @@
             <div class="container border rounded-bottom py-3 px-4 mb-4">
                 <div class="row">
                     <h4 class="font-weight-bold">Rincian Pesanan</h4>
+                    <?php
+                    $session = session();
+                    $cart = $session->get('cart') ?? [];
+                    $totalPrice = $session->get('cart_total') ?? 0;
+                    ?>
+
                     <div class="container">
                         <h5 class="font-weight-bold">KOI Teppayanki</h5>
-                        <?php $totalPrice = 0; ?>
-                        <?php foreach ($packages as $item) : ?>
-                            <!-- add variable for total price -->
-                            <?php $totalPrice += $item['total_price'] ?>
-                            <div class="row justify-content-between">
-                                <p><?php echo $item['title'] ?> (<?php echo $item['qty'] ?> pax )</p>
-                                <p class="text-gray">Rp. <?php echo $item['price'] ?></p>
+
+                        <?php foreach ($cart as $item) :
+                        ?>
+                            <div class="row justify-content-between align-items-center mb-2" id="sub-detail-<?php echo $item['package_id']; ?>">
+                                <div class="col-md-6">
+                                    
+                                    <p class="mb-0"><?= $item['menu_name'] ?> <span id="sub-qty-<?= $item['package_id'] ?>">(<?= $item['qty'] ?> pax)</span></p>
+                                </div>
+                                <div class="col-md-6 text-right">
+                                    
+                                   <p class="mb-0 text-gray item-subtotal" id="subtotal-<?= $item['package_id'] ?>" data-packageid="<?= $item['package_id'] ?>">
+                                        Rp. <?= number_format($item['price'], 0, ',', '.') ?>
+                                    </p>
+                                </div>
                             </div>
                         <?php endforeach; ?>
+
                         <div class="border-bottom my-3"></div>
+
                         <div class="row justify-content-between font-weight-bold">
-                            <p>Pembelian KOI Teppayanki</p>
-                            <p class="text-gray">Rp. <?php echo $totalPrice ?></p>
+                            <p class="mb-0">Pembelian KOI Teppayanki</p>
+                            <p class="mb-0 text-gray" id="total-pembelian">Rp. <?= number_format($totalPrice, 0, ',', '.') ?></p>
                         </div>
 
-                        <h4 class="font-weight-bold">Rincian Pembayaran</h4>
+                        <h4 class="font-weight-bold mt-4">Rincian Pembayaran</h4>
                         <div class="container">
                             <div class="row justify-content-between font-weight-bold">
-                                <p>Total Pembelian KOI</p>
-                                <p>Rp. <?php echo $totalPrice ?></p>
+                                <p class="mb-0">Total Pembelian KOI</p>
+                                <p class="mb-0" id="sub-total-pembelian">Rp. <?= number_format($totalPrice, 0, ',', '.') ?></p>
                             </div>
-                            <p class="text-primary font-weight-bold">Diskon</p>
+
+                            <p class="text-primary font-weight-bold mt-3">Diskon</p>
                             <div class="row justify-content-between text-primary font-weight-bold">
-                                <p>Total Diskon</p>
-                                <p>Rp. 0</p>
+                                <p class="mb-0">Total Diskon</p>
+                                <p class="mb-0">Rp. 0</p>
                             </div>
-                            <div class="row justify-content-between font-weight-bold">
-                                <p>Sub Total Pembelian KOI</p>
-                                <p>Rp. <?php echo $totalPrice ?></p>
+
+                            <div class="row justify-content-between font-weight-bold mt-3">
+                                <p class="mb-0">Sub Total Pembelian KOI</p>
+                                <p class="mb-0" id="sub-total-pembelian-2">Rp. <?= number_format($totalPrice, 0, ',', '.') ?></p>
                             </div>
-                            <p class="text-primary font-weight-bold">Charge</p>
+
+                            <p class="text-primary font-weight-bold mt-3">Charge</p>
                             <div class="row justify-content-between text-primary font-weight-bold">
-                                <p>Total Charge</p>
-                                <p>Rp. 0</p>
+                                <p class="mb-0">Total Charge</p>
+                                <p class="mb-0">Rp. 0</p>
                             </div>
                         </div>
-                        <!-- border bottom -->
+
                         <div class="border-bottom my-3"></div>
+
                         <div class="row justify-content-between">
                             <h5 class="font-weight-bold">Total Pembayaran</h5>
-                            <h5 class="font-weight-bold">Rp. <?php echo $totalPrice ?></h5>
+                            <h5 class="font-weight-bold" id="total-pembayaran">Rp. <?= number_format($totalPrice, 0, ',', '.') ?></h5>
                         </div>
                     </div>
                 </div>
-
             </div>
+
 
             <div class="container">
                 <div class="card d-flex flex-row align-items-center bg-secondary p-3" style="border-radius: 15px 15px 0 0;">
@@ -384,17 +521,208 @@
     </main>
 
     <script>
-        $(document).on('click', '#increaseQty', function() {
-            let current = parseInt($('#orderQty').text());
-            $('#orderQty').text(current + 1);
+        $(document).ready(function() {
+            $('.custom_menu').on('click', function() {
+                var packageId = $(this).attr('id');
+                var $modal = $('#modal_' + packageId); // modal ID
+                var $form = $modal.find('#order-form-' + packageId); // form ID inside modal
+
+                $form.html(''); // Clear form before populating
+
+                $.ajax({
+                    url: '<?php echo base_url('menu_master/get-detail-package/') ?>' + packageId,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        if (data.success) {
+                            let htmlForm = '';
+
+                            if (data.data.package) {
+                                htmlForm += `<div class="form-group">`;
+                                htmlForm += `<label><strong>Side Dish</strong></label>`;
+                                htmlForm += `<input type="hidden" name="package_id" value="${data.data.package.package_id}">`;
+
+                                htmlForm += `
+                                    <input type="hidden" name="main_course_id" value="${data.data.package.menu_id}">
+                                    <div class="form-control d-flex justify-content-between align-items-center" style="background-color:#f1f1f1;">
+                                        <span>${data.data.package.package_name}</span>
+                                    </div>
+                                `;
+                                htmlForm += `</div>`;
+                            }
+
+                            // Tampilkan grup lainnya
+                            data.data.items.forEach(group => {
+                                htmlForm += `<div class="form-group">`;
+                                htmlForm += `<label><strong>${group.menu_group_name}</strong></label>`;
+                                htmlForm += `<input type="hidden" name="package_id" value="${group.package_id}">`;
+
+                                let count = group.items.length;
+                               for (let i = 1; i <= count; i++) {
+                                    let groupName = group.menu_group_name;
+                                    let groupNameLower = groupName.toLowerCase().replace(/\s+/g, '_');
+                                    let displayNumber = count > 1 ? i : '';
+
+                                    let selectClass = "form-control bg-light text-dark mb-2"; // default
+
+                                    if (groupName === 'Side Dishes') {
+                                        selectClass += " custom-select-dish";
+                                    } else if (groupName === 'Dessert') {
+                                        selectClass += " custom-select-dessert";
+                                    } else if (groupName === 'Base') {
+                                        selectClass += " custom-select-base";
+                                    } else if (groupName === 'Soup') {
+                                        selectClass += " custom-select-soup";
+                                    } else if (groupName === 'Sayuran') {
+                                        selectClass += " custom-select-sayuran";
+                                    }
+
+                                    htmlForm += `<select class="${selectClass}" name="${groupNameLower}_${i}">`;
+                                    htmlForm += `<option value="">Pilih ${groupName} ${displayNumber}</option>`;
+                                    group.items.forEach(item => {
+                                        htmlForm += `<option value="${item.menu_id}">${item.menu_name}</option>`;
+                                    });
+                                    htmlForm += `</select>`;
+                                }
+
+                                htmlForm += `</div>`;
+                            });
+
+                            // Tambahkan quantity dan tombol submit
+                             htmlForm += `
+                               
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-primary btn-block rounded submit-btn">Simpan</button>
+                                </div>
+                         `;
+
+                            $form.html(htmlForm); // Put content into the right form
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        $(document).on('click', '.btn-increase', function() {
+          
+            // cegah qty jadi 0
+
+            let packageId = $(this).data('packageid');
+            let qtySpan = $(`.orderQty[data-packageid="${packageId}"]`);
+            let currentQty = parseInt(qtySpan.text());
+            let newQty = currentQty + 1;
+
+            
+            qtySpan.text(newQty);
+            updateCart(packageId, newQty);
         });
 
-        $(document).on('click', '#decreaseQty', function() {
-            let current = parseInt($('#orderQty').text());
-            if (current > 1) {
-                $('#orderQty').text(current - 1);
+        $(document).on('click', '.btn-decrease', function() {
+            let packageId = $(this).data('packageid');
+            let qtySpan = $(`.orderQty[data-packageid="${packageId}"]`);
+            let currentQty = parseInt(qtySpan.text());
+
+            if (currentQty > 1) {
+                let newQty = currentQty - 1;
+                qtySpan.text(newQty);
+                updateCart(packageId, newQty);
+            } 
+
+            if( newQty >= 1) {
+                // button disable
+                $(this).prop('disabled', true);
             }
+            // else {
+            //     qtySpan.text(0);
+            //     updateCart(packageId, 0);
+            // }
         });
+
+
+
+        $(document).on('click', '.btn-remove-package', function() {
+            const packageId = $(this).data('packageid');
+
+
+            if (!confirm('Yakin ingin menghapus item ini dari keranjang?')) return;
+
+            // sub-detail-package-id
+            const subDetailPackageId = $(`#sub-detail-${packageId}`);
+            $.ajax({
+                url: '<?= base_url('cart/remove_cart_item') ?>', // sesuaikan dengan routing kamu
+                type: 'POST',
+                data: {
+                    package_id: packageId
+                },
+                dataType: 'json',
+                success: function(data) {
+                    if (data.status === 'success') {
+                        // Hapus satu card penuh dari DOM
+                        $('.cart-card[data-packageid="' + packageId + '"]').remove();
+                        subDetailPackageId.remove();
+                        // Update total harga dan qty
+                        const formatted = 'Rp. ' + data.total.toLocaleString('id-ID');
+                        ['#total-pembelian', '#sub-total-pembelian', '#sub-total-pembelian-2', '#total-pembayaran', '#totalSub'].forEach(id => {
+                            $(id).text(formatted);
+                        });
+
+                        $('#subQty').text(data.count);
+                    } else {
+                        alert(data.message || 'Gagal menghapus item.');
+                    }
+                },
+                error: function() {
+                    alert('Terjadi kesalahan saat menghapus item.');
+                }
+            });
+        });
+
+
+
+        function updateCart(packageId, qty) {
+            $.ajax({
+                url: '<?= base_url('cart/update_cart_qty') ?>',
+                type: 'POST',
+                data: {
+                    package_id: packageId,
+                    qty: qty
+                },
+                dataType: 'json',
+                success: function(data) {
+                    if (data.status === 'success') {
+                        const formatted = 'Rp. ' + data.total.toLocaleString('id-ID');
+
+                        // Update total-total
+                        ['#total-pembelian', '#sub-total-pembelian', '#sub-total-pembelian-2', '#total-pembayaran', '#totalSub'].forEach(id => {
+                            $(id).text(formatted);
+                        });
+
+                        $('#subQty').text(data.count);
+                        // subqty update
+                        $(`#sub-qty-${packageId}`).text(`(${qty} pax)`);
+                        
+
+                        // Update subtotal item
+                        if (qty > 0) {
+                            const subFormatted = 'Rp. ' + data.item_subtotal.toLocaleString('id-ID');
+                            $('#subtotal-' + data.package_id).text(subFormatted);
+                        } 
+                        // else {
+                        //     // Kalau qty = 0 (opsional), hapus item dari DOM
+                        //     $('#subtotal-' + data.package_id).closest('.row').remove();
+                        // }
+
+                    } else {
+                        alert('Gagal update jumlah: ' + data.message);
+                    }
+                },
+                error: function() {
+                    alert('Terjadi kesalahan server.');
+                }
+            });
+        }
     </script>
 
 </body>

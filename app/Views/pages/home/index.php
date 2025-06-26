@@ -146,6 +146,196 @@
             font-optical-sizing: auto;
             font-style: normal;
         }
+
+        .custom-select-wrapper {
+            position: relative;
+            font-family: sans-serif;
+        }
+
+        .custom-select-header {
+            background-color: #fff;
+            color: #000;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .custom-select-header:hover {
+            background-color: #a00000;
+        }
+
+        .custom-select-header img {
+            width: 16px;
+            margin-right: 8px;
+        }
+
+        .custom-select-options {
+            background-color: white;
+            border-radius: 8px;
+            margin-top: 4px;
+            max-height: 150px;
+            overflow-y: auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .custom-select-options.open {
+            display: block;
+        }
+
+        .custom-select-option {
+            padding: 10px 16px;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+
+        .custom-select-option:hover {
+            background-color: #f8f8f8;
+            border-left-color: #820000;
+        }
+
+        /* Custom scrollbar */
+        .custom-select-options::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-select-options::-webkit-scrollbar-thumb {
+            background-color: #820000;
+            border-radius: 10px;
+        }
+
+        .custom-select-options::-webkit-scrollbar-track {
+            background-color: #eee;
+        }
+
+        /* Background utama popup */
+        .daterangepicker {
+            background-color: #412A2A !important;
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Kalender table agar tidak menempel */
+        .daterangepicker .calendar-table {
+            border-collapse: separate;
+            border-spacing: 6px;
+            /* memberi jarak antar kotak tanggal */
+        }
+
+        /* Header hari (Mon, Tue, etc.) */
+        .daterangepicker .calendar-table thead th {
+            background-color: #fff !important;
+            color: #000 !important;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Kotak tanggal default */
+        .daterangepicker td.available {
+            background-color: #fff !important;
+            color: #000 !important;
+            border-radius: 4px;
+            text-align: center;
+            padding: 10px;
+            font-weight: 500;
+        }
+
+        /* Hover efek pada tanggal */
+        .daterangepicker td.available:hover {
+            background-color: #f0f0f0 !important;
+            color: #000 !important;
+        }
+
+        /* Tanggal yang dipilih */
+        .daterangepicker td.active,
+        .daterangepicker td.active:hover {
+            background-color: #fff !important;
+            border: 2px solid #820000 !important;
+            color: #820000 !important;
+            font-weight: bold;
+        }
+
+        /* Rentang tanggal (jika range mode) */
+        .daterangepicker td.in-range {
+            background-color: #f5cccc !important;
+            color: #820000 !important;
+        }
+
+        /* Tombol apply */
+        .daterangepicker .btn-primary {
+            background-color: #820000;
+            border-color: #820000;
+            color: white;
+        }
+
+        /* Hover tombol apply */
+        .daterangepicker .btn-primary:hover {
+            background-color: #6d0000;
+            border-color: #6d0000;
+        }
+
+        /* Tombol batal */
+        .daterangepicker .btn-default {
+            color: #6d0000;
+        }
+
+        .custom-select:hover,
+        .custom-select:focus,
+        .custom-select:valid {
+            background-color: #A90F0F !important;
+            color: white !important;
+            /* border-color: transparent !important; */
+            box-shadow: none !important;
+        }
+
+        /* Aktifkan efek icon saat select aktif */
+        .input-group.select-active .input-group-prepend span,
+        .input-group.select-active .input-group-append span {
+            background-color: #A90F0F !important;
+            /* border: #A90F0F solid 1px !important; */
+        }
+
+        .input-group.select-active .input-group-prepend img {
+            /* warna putih */
+
+            filter: brightness(0) saturate(100%) invert(100%) !important;
+        }
+
+        .input-group.select-active .input-group-append i {
+            color: white !important;
+        }
+
+        .select-jam:hover,
+        .select-jam:focus,
+        .select-jam:valid {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .input-group.select-active-jam .input-group-prepend span,
+        .input-group.select-active-jam .input-group-append span {
+            background-color: #A90F0F !important;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, .25);
+            border-color: #80bdff;
+            z-index: 2;
+        }
+
+        .input-group.select-active-jam .input-group-prepend img {
+            filter: brightness(0) saturate(100%) invert(100%) !important;
+        }
+
+        .input-group.select-active-jam .input-group-append i {
+            color: white !important;
+        }
     </style>
 
 </head>
@@ -261,7 +451,7 @@
                             </div>
 
                             <!-- Select Provinsi -->
-                            <select required name="provinsi" class="form-control custom-select-no-arrow bg-light border-left-0 border-right-0" id="provinsi" aria-describedby="provinsiHelp">
+                            <select required name="provinsi" class="form-control custom-select custom-select-no-arrow bg-light border-left-0 border-right-0" id="provinsi" aria-describedby="provinsiHelp">
                                 <option value="">Pilih Kota Tempat Anda Tinggal</option>
                                 <?php foreach ($provinsi as $prov) : ?>
                                     <option value="<?= esc($prov['id']) ?>"><?= esc($prov['name']) ?></option>
@@ -288,7 +478,7 @@
                             </div>
 
                             <!-- Select Kota -->
-                            <select id="kota" name="kota" class="form-control custom-select-no-arrow bg-light border-left-0 border-right-0">
+                            <select id="kota" name="kota" class="form-control custom-select custom-select-no-arrow bg-light border-left-0 border-right-0">
                                 <option value="">Pilih Kota Tempat Anda Tinggal</option>
                             </select>
 
@@ -300,6 +490,7 @@
                             </label>
                         </div>
                     </div>
+
 
 
 
@@ -338,15 +529,18 @@
                             </div>
 
                             <!-- Dropdown jam -->
-                            <select required class="form-control bg-light border-left-0 border-right-0 custom-select-no-arrow" name="jam" id="jam">
+                            <select required name="jam" id="jam" class="form-control select-jam custom-select-no-arrow bg-light border-left-0 border-right-0">
                                 <option selected disabled>Pilih Jam</option>
-                                <option value="01:30">01:30</option>
-                                <option value="02:00">02:00</option>
-                                <option value="02:30">02:30</option>
-                                <option value="03:00">03:00</option>
-                                <option value="03:30">03:30</option>
-                                <option value="04:00">04:00</option>
+                                <?php
+                                for ($h = 0; $h < 24; $h++) {
+                                    foreach ([0, 30] as $m) {
+                                        $time = sprintf('%02d:%02d', $h, $m);
+                                        echo "<option value=\"$time\">$time</option>";
+                                    }
+                                }
+                                ?>
                             </select>
+
 
                             <!-- Chevron kanan, klik juga trigger select -->
                             <label for="jam" class="input-group-append mb-0">
@@ -482,6 +676,14 @@
 
     <script src="<?= base_url("assets/plugins/daterangepicker/daterangepicker.js")  ?>"></script>
 
+    <!-- <script>
+        function toggleSelectOptions() {
+            const options = document.getElementById("customSelectOptions");
+            options.classList.toggle("open");
+            // background to background-color: #a00000;
+            const header = document.querySelector(".custom-select-header");
+        }
+    </script> -->
     <script>
         function initSlider(selector) {
             const $slider = $(selector);
@@ -640,6 +842,46 @@
                     }
                 });
             });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function setupSelect(selectId, activeClass) {
+                const select = document.getElementById(selectId);
+                const inputGroup = select.closest('.input-group');
+
+                function activate() {
+                    inputGroup.classList.add(activeClass);
+                }
+
+                function deactivate() {
+                    const selected = select.options[select.selectedIndex];
+                    if (!select.value || selected.disabled) {
+                        inputGroup.classList.remove(activeClass);
+                    }
+                }
+
+                // Event listeners
+                select.addEventListener('focus', activate);
+                select.addEventListener('blur', deactivate);
+                select.addEventListener('mouseover', activate);
+                select.addEventListener('mouseout', deactivate);
+                select.addEventListener('change', activate);
+
+                // Init (jika sudah ada nilai valid)
+                const selected = select.options[select.selectedIndex];
+                if (select.value && !selected.disabled) {
+                    activate();
+                }
+            }
+
+            // Panggil fungsi untuk masing-masing select
+            setupSelect('provinsi', 'select-active');
+            setupSelect('kota', 'select-active');
+            setupSelect('jam', 'select-active-jam');
+
+
         });
     </script>
 

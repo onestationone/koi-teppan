@@ -38,6 +38,9 @@
                     "data": "order_total"
                 },
                 {
+                    "data": "total_payment"
+                },
+                {
                     "data": "order_status",
                     "render": function(data, type, row) {
                         // Check if the order status is "completed"
@@ -57,6 +60,7 @@
                     "render": function(data, type, row) {
                         return `
                         <a class="btn btn-sm btn-primary" href="<?php echo base_url('order/print/'); ?> ${row.id} ">Print Invoice</a>
+                        <a class="btn btn-sm btn-secondary" onClick="editOrder(${row.id})" >Edit</a>
                     `;
                     }
                 }
@@ -92,7 +96,8 @@
                 if (data.success) {
                     $('#orderId').val(data.data.id);
                     $('#order_no').val(data.data.order_no);
-                    $('#customer_name').val(data.data.customer_name);
+                    $('#customer_name').val(data.data.full_name);
+                    $('#total_payment').val(data.data.total_payment);
                     $('#order_total').val(data.data.order_total);
                     $('#order_status').val(data.data.order_status);
                     $('#modal-default').modal('show');

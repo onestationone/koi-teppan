@@ -9,7 +9,9 @@ use App\Models\UnitModel;
 use App\Models\MenuModel;
 use App\Models\MenuItemsModel;
 use App\Models\WilayahModel;
-
+use App\Models\Orders;
+use App\Models\OrderDetails;
+use App\Models\MenuMaster;
 
 class ReportStockController extends BaseController
 {
@@ -18,6 +20,11 @@ class ReportStockController extends BaseController
     protected $menuModel;
     protected $menuItemsModel;
     protected $wilayahModel;
+    protected $ordersModel;
+    protected $orderDetailsModel;
+    protected $menuMasterModel;
+
+
     public function __construct()
     {
         $this->itemModel = new ItemModel();
@@ -25,6 +32,9 @@ class ReportStockController extends BaseController
         $this->menuModel = new MenuModel();
         $this->menuItemsModel = new MenuItemsModel();
         $this->wilayahModel = new WilayahModel();
+        $this->ordersModel = new Orders();
+        $this->orderDetailsModel = new OrderDetails();
+        $this->menuMasterModel = new MenuMaster();
     }
     public function index()
     {
@@ -46,19 +56,91 @@ class ReportStockController extends BaseController
 
     public function read()
     {
+        $request = $this->request;
 
-        $data = $this->itemModel->select('item.*, unit.*')
+        $start = $request->getGet('start');
+        $length = $request->getGet('length');
+        $search = $request->getGet('search')['value'];
+        $draw = $request->getGet('draw');
+        $wilayahId = $request->getGet('wilayah');
+        $kotaId = $request->getGet('kota');
+        $unit = $request->getGet('unit');
+        $startDate = $request->getGet('startDate');
+        $endDate = $request->getGet('endDate');
+
+        $builder = $this->ordersModel->builder()
+            ->select('
+        orders.*,
+        wilayah.name as province_name,
+        city.name as city_name,
+        order_details.qty as order_qty,
+        menu_items.qty as item_per_menu,
+        item.id as item_id,
+        item.item_name as item_name,
+        item.item_code as item_code,
+        unit.unit_name as unit_name,
+        unit.unit_code as unit_code,
+        (order_details.qty * menu_items.qty) as total_item_used
+    ')
+            ->join('wilayah', 'wilayah.id = orders.province_id', 'left')
+            ->join('wilayah as city', 'city.id = orders.city_id', 'left')
+            ->join('order_details', 'order_details.order_id = orders.id')
+            ->join('menu_master', 'menu_master.menu_id = order_details.item_id')
+            ->join('menu_items', 'menu_items.menu_id = menu_master.menu_id')
+            ->join('item', 'item.id = menu_items.item_id')
             ->join('unit', 'unit.id = item.unit_id')
-            ->findAll();
+            ->where('order_status', 'completed');
 
-        $total = count($data);  // Total data menu
-        $filterRecords = count($data); // Filtered records
+        // Filter berdasarkan wilayah
+        if (!empty($wilayahId)) {
+            $builder->where('wilayah.id', $wilayahId);
+        }
+
+        // Filter berdasarkan kota
+        if (!empty($kotaId)) {
+            $builder->where('city.id', $kotaId);
+        }
+
+
+
+
+        // Filter berdasarkan unit
+        if (!empty($unit)) {
+            $builder->where('unit.id', $unit);
+        }
+
+        // Filter tanggal
+        if (!empty($startDate)) {
+            $builder->where('orders.order_date >=', $startDate);
+        }
+
+        if (!empty($endDate)) {
+            $builder->where('orders.order_date <=', $endDate);
+        }
+
+        // Pencarian global
+        if (!empty($search)) {
+            $builder->groupStart()
+                ->like('item.item_name', $search)
+                ->orLike('item.item_code', $search)
+                ->orLike('city.name', $search)
+                ->orLike('unit.unit_name', $search)
+                ->groupEnd();
+        }
+
+        // Hitung total sebelum pagination
+        $total = $builder->countAllResults(false);
+
+        // Pagination
+        // $builder->limit($length, $start);
+
+        $data = $builder->get()->getResultArray();
 
         return $this->response->setJSON([
-            "draw" => intval($this->request->getGet('draw')),
-            "recordsTotal" => $total,
-            "recordsFiltered" => $filterRecords,
-            "data" => $data
+            'draw' => intval($draw),
+            'recordsTotal' => $total,
+            'recordsFiltered' => $total,
+            'data' => $data,
         ]);
     }
 }

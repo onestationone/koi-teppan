@@ -184,31 +184,105 @@
             gap: 1rem;
             min-width: 200px;
         }
+
+        .select-paket.active {
+            outline: 2px solid #FF0000;
+        }
+
+        .custom-select-dish:hover,
+        .custom-select-dish:focus {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: #A90F0F !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-dish:valid {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: #A90F0F !important;
+        }
+
+        .custom-select-dessert:hover,
+        .custom-select-dessert:focus {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: #A90F0F !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-dessert:valid {
+            background-color: #A90F0F !important;
+            color: white !important;
+            border-color: #A90F0F !important;
+        }
+
+        .custom-select-base:hover,
+        .custom-select-base:focus {
+            background-color: #1A1A1A !important;
+            color: white !important;
+            border-color: #1A1A1A !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-base:valid {
+            background-color: #1A1A1A !important;
+            color: white !important;
+            border-color: #1A1A1A !important;
+        }
+
+        .custom-select-soup:hover,
+        .custom-select-soup:focus {
+            background-color: #1A1A1A !important;
+            color: white !important;
+            border-color: #1A1A1A !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-soup:valid {
+            background-color: #1A1A1A !important;
+            color: white !important;
+            border-color: #1A1A1A !important;
+        }
+
+        .custom-select-sayuran:hover,
+        .custom-select-sayuran:focus {
+            background-color: #3E8600 !important;
+            color: white !important;
+            border-color: #3E8600 !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+        }
+
+        .custom-select-sayuran:valid {
+            background-color: #3E8600 !important;
+            color: white !important;
+            border-color: #3E8600 !important;
+        }
     </style>
 
 </head>
 
 <body>
-    <header class="position-relative p-3">
-        <span class="border-line"></span>
-        <nav class="d-flex justify-content-between">
+    <header class="position-relative px-md-5"> <!-- Adjust height as needed -->
+        <span class="border-line" style="position: absolute; top: 100%; width: 100%; border-top: 2px solid #E4E4E4;"></span> <!-- Border line -->
+        <nav class="d-flex p-3 justify-content-between align-items-center position-relative h-100">
+            <img class="img-fluid position-absolute d-md-block d-none" src="<?php echo base_url('assets/dist/img/logo_group.svg') ?>" alt="" style="top: 0; left: 50%; transform: translateX(-50%); height: 100%; object-fit: contain;">
+
             <div>
                 <a href="<?php echo base_url(); ?>">
-                    <img class="img-fluid" src="<?php echo base_url('assets/dist/img/logo-koi-teppayanki.png'); ?>" alt="logo-koi-teppayanki">
+                    <img class="img-fluid" src="<?php echo base_url('assets/dist/img/logo-koi-teppayanki.png'); ?>" alt="logo-koi-teppayanki" style="width: 100%;">
                 </a>
                 <h3 class="text-gray fs-9 font-weight-normal">
                     #1 TEPPAYANKI BRAND SINCE 1997
                 </h3>
             </div>
-            <div class="dropdown d-flex align-items-center">
-                <img src="<?php echo base_url('assets/dist/img/icons/telp.svg') ?>" alt="Icon Telp" class="img-fluid">
 
-                <button class="btn dropdown-toggle border-0 px-2 py-1 text-dark d-flex align-items-center gap-1 font-weight-medium fs-12" type="button"
-                    id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <div class="dropdown d-flex align-items-center">
+                <img class="img-fluid" src="<?php echo base_url('assets/dist/img/icons/telp.svg') ?>" alt="Icon Telp" style="width: 2rem;">
+                <button class="btn dropdown-toggle border-0 px-2 py-1 text-dark d-flex align-items-center gap-1 font-weight-medium fs-12" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     Hubungi Kami
                     <i class="fas fa-chevron-down ml-2 fs-12"></i>
                 </button>
-
                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="background-color: #f8f9fa;">
                     <a class="dropdown-item py-2 d-flex align-items-center font-weight-medium fs-12" href="#">
                         <img src="<?php echo base_url('assets/dist/img/icons/instagram.svg') ?>" alt="Icon Instagram" class="mr-2" width="16">
@@ -220,20 +294,16 @@
                     </a>
                 </div>
             </div>
-
-
         </nav>
-
     </header>
 
     <main class="px-4">
         <section class="d-flex flex-column justify-content-center align-items-center text-center">
-            <img class="img-fluid mt-4" src="<?php echo base_url('assets/dist/img/logo_group.svg') ?>" alt="">
+            <img class="img-fluid mt-4 d-block d-md-none" src="<?php echo base_url('assets/dist/img/logo_group.svg') ?>" alt="">
 
             <div class="d-flex justify-content-around w-100 mt-4" style="max-width: 300px;">
                 <div class="step">
                     <img src="<?php echo base_url('assets/dist/img/icons/done.svg') ?>" />
-
                 </div>
                 <div class="step active">
                     <div class="circle">2</div>
@@ -244,25 +314,19 @@
             </div>
 
             <div class="mt-4">
-                <div class="d-flex justify-content-center align-items-center">
-                    <h1 class="font-weight-normal fs-24">
-                        <a class="text-decoration-none text-gray mr-3" href="<?php echo base_url(); ?>">
-                            <img src="<?php echo base_url('assets/dist/img/icons/chevron-left.svg') ?>" />
-                        </a>
-
-                        <strong class="d-inline-block mb-2" style="border-bottom: 2px solid black;">
-                            Menu List
-                        </strong>
-
-                        <br />
-                        KOI Teppanyaki Home Service
-                    </h1>
-                </div>
+                <h1 class="font-weight-normal fs-24">
+                    <strong class="d-inline-block mb-2" style="border-bottom: 2px solid black;">
+                        Menu List
+                    </strong>
+                    <br />
+                    KOI Teppanyaki Home Service
+                </h1>
             </div>
 
         </section>
 
-        <section class="container py-4">
+
+        <section class=" py-4" style="width: 100vw;">
             <div class="menu-scroll-wrapper">
                 <?php
                 $chunks = array_chunk($menu_list, 2);
@@ -270,11 +334,11 @@
                     <div class="menu-column">
                         <?php foreach ($pair as $menu) :
                             $modalId = 'modal_' . $menu['package_id']; ?>
-                            <div class="card">
+                            <div class="card rounded-10 p-3 m-3 select-paket">
                                 <img class="img-fluid" src="<?php echo $menu['menu_image'] ?>" alt="Menu Image" />
                                 <button
                                     id="<?php echo $menu['package_id'] ?>"
-                                    class="btn btn-primary mt-3 paket"
+                                    class="btn btn-custom-primary mt-3 paket rounded-10"
                                     style="width: 100%;"
                                     data-toggle="modal"
                                     data-target="#<?php echo $modalId; ?>">
@@ -366,11 +430,11 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        console.log(data);
                         if (data.success) {
                             let htmlForm = '';
 
-                            if(data.data.package) {
+
+                            if (data.data.package) {
                                 htmlForm += `<div class="form-group">`;
                                 htmlForm += `<label><strong>Side Dish</strong></label>`;
                                 htmlForm += `<input type="hidden" name="package_id" value="${data.data.package.package_id}">`;
@@ -384,21 +448,41 @@
                                 htmlForm += `</div>`;
                             }
 
+                            // const count = 
                             // Tampilkan grup lainnya
                             data.data.items.forEach(group => {
                                 htmlForm += `<div class="form-group">`;
                                 htmlForm += `<label><strong>${group.menu_group_name}</strong></label>`;
                                 htmlForm += `<input type="hidden" name="package_id" value="${group.package_id}">`;
-
                                 let count = group.items.length;
+                                
                                 for (let i = 1; i <= count; i++) {
-                                    htmlForm += `<select class="form-control mb-2" name="${group.menu_group_name.toLowerCase().replace(/\s+/g, '_')}_${i}">`;
-                                    htmlForm += `<option value="">Pilih ${group.menu_group_name} ${count > 1 ? i : ''}</option>`;
+                                    let groupName = group.menu_group_name;
+                                    let groupNameLower = groupName.toLowerCase().replace(/\s+/g, '_');
+                                    let displayNumber = count > 1 ? i : '';
+
+                                    let selectClass = "form-control bg-light text-dark mb-2"; // default
+
+                                    if (groupName === 'Side Dishes') {
+                                        selectClass += " custom-select-dish";
+                                    } else if (groupName === 'Dessert') {
+                                        selectClass += " custom-select-dessert";
+                                    } else if (groupName === 'Base') {
+                                        selectClass += " custom-select-base";
+                                    } else if (groupName === 'Soup') {
+                                        selectClass += " custom-select-soup";
+                                    } else if (groupName === 'Sayuran') {
+                                        selectClass += " custom-select-sayuran";
+                                    }
+
+                                    htmlForm += `<select class="${selectClass}" name="${groupNameLower}_${i}">`;
+                                    htmlForm += `<option value="">Pilih ${groupName} ${displayNumber}</option>`;
                                     group.items.forEach(item => {
                                         htmlForm += `<option value="${item.menu_id}">${item.menu_name}</option>`;
                                     });
                                     htmlForm += `</select>`;
                                 }
+
 
                                 htmlForm += `</div>`;
                             });
@@ -425,43 +509,31 @@
 
 
             $(document).on('click', '.submit-btn', function(e) {
-                e.preventDefault(); // Mencegah default action form
+                e.preventDefault();
 
-                // Ambil modal dan form tempat tombol diklik
                 var $modal = $(this).closest('.modal');
                 var $form = $modal.find('form');
-
-                // Ambil data dari form
                 var formData = $form.serializeArray();
 
-                // Ambil package_id dari form data
-                var packageIdItem = formData.find(item => item.name === 'package_id');
-                var packageId = packageIdItem ? packageIdItem.value : null;
-
-                // Ambil qty dari span dalam modal
+                // Ambil qty dari span
                 var orderQty = $modal.find('#orderQty').text().trim();
 
-                if (!packageId) {
-                    console.error("Package ID tidak ditemukan di form.");
-                    return;
-                }
+                // Tambahkan qty manual ke formData
+                formData.push({
+                    name: 'qty',
+                    value: orderQty
+                });
 
                 $.ajax({
                     url: '<?php echo base_url('cart/add_to_cart') ?>',
                     type: 'POST',
-                    data: {
-                        package_id: packageId,
-                        qty: orderQty,
-                        // Kamu bisa tambahkan data tambahan dari formData jika perlu
-                    },
+                    data: formData,
                     dataType: 'json',
                     success: function(data) {
-                        console.log(data);
                         if (data.status === 'success') {
-                            // Update tampilan keranjang
                             $('#cart-count').text(data.count + ' Paket Pesanan');
                             $('#total').text('Rp. ' + data.total);
-                            $modal.modal('hide'); // Tutup modal aktif
+                            $modal.modal('hide');
                         } else {
                             alert('Gagal menambahkan ke keranjang: ' + data.message);
                         }
@@ -474,7 +546,19 @@
 
 
 
+
         });
+    </script>
+
+    <script>
+        // check kalau hover add class active
+        $(document).on('mouseenter', '.select-paket', function() {
+            $(this).addClass('active');
+        });
+        $(document).on('mouseleave', '.select-paket', function() {
+            $(this).removeClass('active');
+        });
+        // const selectPaket
     </script>
 </body>
 

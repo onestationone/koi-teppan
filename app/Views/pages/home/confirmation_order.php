@@ -153,6 +153,81 @@
             color: white !important;
             border-color: #FF0000 !important;
         }
+
+        /* Background utama popup */
+        .daterangepicker {
+            background-color: #412A2A !important;
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Kalender table agar tidak menempel */
+        .daterangepicker .calendar-table {
+            border-collapse: separate;
+            border-spacing: 6px;
+            /* memberi jarak antar kotak tanggal */
+        }
+
+        /* Header hari (Mon, Tue, etc.) */
+        .daterangepicker .calendar-table thead th {
+            background-color: #fff !important;
+            color: #000 !important;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Kotak tanggal default */
+        .daterangepicker td.available {
+            background-color: #fff !important;
+            color: #000 !important;
+            border-radius: 4px;
+            text-align: center;
+            padding: 10px;
+            font-weight: 500;
+        }
+
+        /* Hover efek pada tanggal */
+        .daterangepicker td.available:hover {
+            background-color: #f0f0f0 !important;
+            color: #000 !important;
+        }
+
+        /* Tanggal yang dipilih */
+        .daterangepicker td.active,
+        .daterangepicker td.active:hover {
+            background-color: #fff !important;
+            border: 2px solid #820000 !important;
+            color: #820000 !important;
+            font-weight: bold;
+        }
+
+        /* Rentang tanggal (jika range mode) */
+        .daterangepicker td.in-range {
+            background-color: #f5cccc !important;
+            color: #820000 !important;
+        }
+
+        /* Tombol apply */
+        .daterangepicker .btn-primary {
+            background-color: #820000;
+            border-color: #820000;
+            color: white;
+        }
+
+        /* Hover tombol apply */
+        .daterangepicker .btn-primary:hover {
+            background-color: #6d0000;
+            border-color: #6d0000;
+        }
+
+        /* Tombol batal */
+        .daterangepicker .btn-default {
+            color: #6d0000;
+        }
     </style>
 
 </head>
@@ -212,13 +287,17 @@
             </div>
 
             <div class="mt-4">
-                <div class="d-flex justify-content-center align-items-center">
-                    <h1 class="font-weight-normal fs-24">
-                        <strong class="d-inline-block mb-2" style="border-bottom: 2px solid black;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <a class="flex-grow-1 text-decoration-none text-muted" href="<?php echo base_url('menu_list'); ?>">
+                        <img src="<?php echo base_url('assets/dist/img/icons/chevron-left.svg'); ?>" alt="Back">
+                    </a>
+                    <h1 class="font-weight-normal fs-24 m-0 text-center">
+                        <strong class="d-inline-block" style="border-bottom: 2px solid black;">
                             Customer Information Form
                         </strong>
                     </h1>
                 </div>
+
             </div>
 
         </section>
@@ -269,27 +348,27 @@
                     </div>
 
                     <!-- Event Type -->
-                     <div class="form-group">
+                    <div class="form-group">
                         <label for="event_type">Jenis Acara <span class="text-danger">*</span></label>
-                         <select class="form-control bg-light text-dark custom-select-no-arrow rounded-10"
-                             name="event_type" id="event_type"
-                             style="height: 48px; padding-left: 1rem; padding-right: 2.5rem;">
-                             <option selected disabled>Pilih Jenis Acara</option>
-                             <option value="ulang_tahun">Ulang Tahun</option>
-                             <option value="arisan">Arisan</option>
-                             <option value="syukuran">Syukuran</option>
-                             <option value="acara_keluarga">Acara Keluarga</option>
-                             <option value="acara_kantor">Acara Kantor</option>
-                             <option value="acara_komunitas">Acara Komunitas</option>
-                             <option value="pernikahan">Pernikahan / Tunangan</option>
-                             <option value="lainnya">Lainnya</option>
-                         </select>
-                        
-                     </div>
+                        <select class="form-control bg-light text-dark custom-select-no-arrow rounded-10"
+                            name="event_type" id="event_type"
+                            style="height: 48px; padding-left: 1rem; padding-right: 2.5rem;">
+                            <option selected disabled>Pilih Jenis Acara</option>
+                            <option value="ulang_tahun">Ulang Tahun</option>
+                            <option value="arisan">Arisan</option>
+                            <option value="syukuran">Syukuran</option>
+                            <option value="acara_keluarga">Acara Keluarga</option>
+                            <option value="acara_kantor">Acara Kantor</option>
+                            <option value="acara_komunitas">Acara Komunitas</option>
+                            <option value="pernikahan">Pernikahan / Tunangan</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+
+                    </div>
 
 
 
-                    
+
                     <!-- Know From -->
                     <div class="form-group">
                         <label for="know_from">Mengetahui KOI Teppanyaki Dari</label>

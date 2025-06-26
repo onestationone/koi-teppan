@@ -36,8 +36,34 @@
                         <?php endforeach; ?>
                     </select>
                 </div>
+                <div class="form-group d-none mb-3" id="kota-group">
+                    <label for="kota">Kota/Kabupaten</label>
+                    <div class="input-group">
+
+                        <!-- Select Kota -->
+                        <select id="kota" name="kota" class="form-control">
+                            <option value="">Pilih Kota Tempat Anda Tinggal</option>
+                        </select>
+
+                    </div>
+                </div>
+
+                <!-- tanggal start enddate di satuin saja -->
+                <div class="col-md-8">
+                    <div class="col-md-4">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate" class="form-control">
+                    </div>
+                </div>
+
 
             </div>
+
+
 
 
             <!-- DATA TABLE -->
@@ -73,5 +99,36 @@
         </div>
     </section>
 </div>
+
+<script>
+    $(document).ready(function() {
+        $('#filterWilayah').change(function() {
+            $.ajax({
+                type: "GET",
+                url: "<?= base_url('data/wilayah/get_kota/') ?>" + $(this).val(),
+                dataType: "json",
+                success: function(response) {
+                    console.log(response);
+                    // mau buat selection options berdasarkan data yang diambil dari server
+                    $('#kota-group').removeClass('d-none');
+                    $('#kota').empty();
+                    $('#kota').append('<option value="">Pilih Kota/Kab</option>');
+                    $.each(response, function(index, value) {
+                        $('#kota').append('<option value="' + value.id + '">' + value.name + '</option>');
+                    });
+                },
+                error: function(xhr, status, error) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops!',
+                        text: xhr.responseJSON.message,
+                    });
+                }
+            });
+        });
+
+
+    });
+</script>
 
 <?= include('js/index.js.php') ?>

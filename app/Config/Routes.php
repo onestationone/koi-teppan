@@ -201,6 +201,9 @@ $routes->group('/', function($routes) {
     
     $routes->post('cart/add_to_cart', 'Home::addToCart');
     $routes->get('cart/get_cart', 'Home::getCart');
+    $routes->post('cart/update_cart_qty', 'Home::updateCartQty');
+    // cart/remove_cart_item
+    $routes->post('cart/remove_cart_item', 'Home::removeCartItem');
 
     $routes->get('complete_order', 'Home::completeOrder');
 });

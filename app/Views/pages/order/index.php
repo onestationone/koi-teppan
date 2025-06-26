@@ -42,13 +42,10 @@
                                                     <input type="number" class="form-control" id="order_total" name="order_total" placeholder="Enter Order Total">
                                                 </div>
                                                 <div class="form-group">
-                                                    <label for="order_status">Order Status</label>
-                                                    <select class="form-control" id="order_status" name="order_status">
-                                                        <option value="pending">Pending</option>
-                                                        <option value="completed">Completed</option>
-                                                        <option value="cancelled">Cancelled</option>
-                                                    </select>
+                                                    <label for="total_payment">Total Payment</label>
+                                                    <input type="number" class="form-control" id="total_payment" name="total_payment" placeholder="Enter Total Payment">
                                                 </div>
+
                                                 <div class="form-group">
                                                     <button type="submit" class="btn btn-primary">Submit</button>
                                                 </div>
@@ -70,6 +67,7 @@
                                         <th>Order Number</th>
                                         <th>Customer Name</th>
                                         <th>Order Total</th>
+                                        <th>Total Payment</th>
                                         <th>Status</th>
                                         <th>Action</th>
                                     </tr>
